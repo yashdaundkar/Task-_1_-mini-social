@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signal — a small social feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<section id="auth-screen" class="screen auth-screen">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <h1>Signal</h1>
+      <p class="auth-tagline">A small, quiet feed for the people you actually follow.</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="register">Create account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Username
+          <input type="text" name="username" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <p class="form-error" id="login-error"></p>
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label>Display name
+          <input type="text" name="displayName" placeholder="e.g. Yash Daundkar" />
+        </label>
+        <label>Username
+          <input type="text" name="username" autocomplete="username" required minlength="3" />
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="new-password" required minlength="6" />
+        </label>
+        <p class="form-hint">3+ characters for username, 6+ for password.</p>
+        <p class="form-error" id="register-error"></p>
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="app-screen" class="screen app-screen hidden">
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="rail-brand-name">Signal</span>
+    </div>
+    <nav class="rail-nav">
+      <button class="rail-link active" data-view="feed">Feed</button>
+      <button class="rail-link" data-view="discover">Discover</button>
+      <button class="rail-link" data-view="profile" data-self="true">My profile</button>
+    </nav>
+    <div class="rail-user" id="rail-user"></div>
+    <button id="logout-btn" class="btn btn-ghost">Log out</button>
+  </aside>
+
+  <main class="main">
+    <!-- FEED VIEW -->
+    <section id="view-feed" class="view">
+      <header class="view-header">
+        <h2>Feed</h2>
+        <p class="view-sub" id="feed-sub">Posts from people you follow</p>
+      </header>
+
+      <form id="composer" class="composer">
+        <textarea id="composer-input" maxlength="500" placeholder="What's happening?" rows="3"></textarea>
+        <div class="composer-row">
+          <span class="char-count" id="char-count">500</span>
+          <button type="submit" class="btn btn-primary btn-sm">Post</button>
+        </div>
+      </form>
+
+      <div id="feed-list" class="post-list"></div>
+    </section>
+
+    <!-- DISCOVER VIEW -->
+    <section id="view-discover" class="view hidden">
+      <header class="view-header">
+        <h2>Discover people</h2>
+        <p class="view-sub">Follow someone to bring their posts into your feed</p>
+      </header>
+      <div id="discover-list" class="user-list"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view hidden">
+      <header class="profile-header" id="profile-header"></header>
+      <div id="profile-edit" class="profile-edit hidden">
+        <label>Display name <input type="text" id="edit-display-name" /></label>
+        <label>Bio <textarea id="edit-bio" maxlength="160" rows="2"></textarea></label>
+        <button id="save-profile-btn" class="btn btn-primary btn-sm">Save changes</button>
+      </div>
+      <div id="profile-posts" class="post-list"></div>
+    </section>
+  </main>
+
+  <!-- COMMENTS DRAWER -->
+  <div id="comments-overlay" class="overlay hidden">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Comments</h3>
+        <button id="close-comments" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div id="comments-list" class="comments-list"></div>
+      <form id="comment-form" class="comment-form">
+        <input type="text" id="comment-input" placeholder="Write a comment…" maxlength="300" required />
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

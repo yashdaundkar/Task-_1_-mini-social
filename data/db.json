@@ -1,0 +1,21 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "yashdaundkar1008@gmail.com",
+      "displayName": "yash Daundkar",
+      "passwordHash": "$2a$10$Qlj7BngZ2e6XT6SUk2BaOOmhXmARKv1RV22OXHOULKt.96Q//Doi2",
+      "bio": "yash\n",
+      "createdAt": "2026-08-08T11:01:44.717Z"
+    }
+  ],
+  "posts": [],
+  "comments": [],
+  "follows": [],
+  "likes": [],
+  "nextIds": {
+    "user": 2,
+    "post": 1,
+    "comment": 1
+  }
+}
